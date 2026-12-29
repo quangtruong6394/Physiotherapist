@@ -1,0 +1,55 @@
+# Clinic website
+
+The pages are written in Kotlin with [kotlinx.html](https://github.com/Kotlin/kotlinx.html). Gradle turns them into the HTML files that browsers need.
+
+Run from the project folder (on Windows use `.\gradlew.bat`):
+
+- `./gradlew :website:serve` builds the site and serves it at http://127.0.0.1:8080/ until you stop it.
+- `./gradlew :website:buildSite` builds the site into `website/build/site`. **Upload that folder** to a web host.
+
+Page addresses have no `.html`: the fees page is `/fees/`, built as `fees/index.html`. Because of this, view the site through `serve` or a web host, not by opening the files directly.
+
+After any change, build again and refresh the browser. Don't edit files in `build`: they are replaced each time.
+
+## Languages
+
+Every page is in French (`/fees/`), English (`/en/fees/`) and Vietnamese (`/vi/fees/`). The site opens in French; the `folder` values in `Language.kt` decide this. The last menu item (a globe with FR, EN or VI) opens the same page in another language.
+
+In the Kotlin code the three versions sit together, always in the order English, French, Vietnamese: `t("Fees", "Tarifs", "Chi phí")`. The words used by `site.js` are in `texts.js`, in the same three languages. When you change one language, change the others too.
+
+Booking requests always reach the clinic with English labels, plus the visitor's language (`en`, `fr` or `vi`).
+
+## Where things are
+
+Kotlin code is in `src/main/kotlin/com/example/physiotherapy/website`:
+
+- `Clinic.kt`: name, address, phone, email, fees and hours. The name, email, fees and hours are still placeholders.
+- `Language.kt`: the list of languages and the `t(...)` helper.
+- `pages/Layout.kt`: the header, menu, footer and shared page layout.
+- `pages/Falcon.kt`: the logo and the flying falcons.
+- `pages/*Page.kt`: one file for each page.
+- `Generate.kt` writes the pages; `Serve.kt` is the local server.
+
+In this folder:
+
+- `styles.css`: the design.
+- `texts.js`: joint advice, treatment cards and messages, in three languages.
+- `site.js`: the buttons, menu, booking form and calculator. Its `FEES` must match `Clinic.kt`.
+- `figure.js`: the 3D figure. `vendor/three.min.js` is three.js 0.159.0 (MIT).
+- `img/marianne.webp`: a cleaned-up, enlarged copy of `mariannePhoto.jpg`, which is only 150 × 150 pixels. To use a better photo, save it as `marianne.webp`, square and at least 600 × 600.
+- `img/`, `fonts/` (Figtree, Fraunces, and Be Vietnam Pro for Vietnamese; SIL Open Font License).
+
+## Emailing booking requests
+
+1. Choose a form or booking service that allows health information and suits the clinic's duties under Quebec's Act respecting health and social services information (chapter R-22.1). If it stores information outside Quebec, the clinic must assess the privacy risks first. Formspree's privacy policy bars collecting sensitive personal data, so don't use it here.
+2. Put the form's address in `BOOKING_ENDPOINT` in `site.js`.
+3. Fill in the highlighted blanks in `pages/PrivacyPage.kt`, have it reviewed, and remove the draft note.
+4. Build and upload the site, send one test request and check it arrives.
+
+Until then the form tells visitors nothing was sent.
+
+## Quebec rules to settle before going live
+
+- Publish the title and contact details of the person in charge of protecting information (section 102 of the Act). The privacy notice has a blank for this.
+- Publish the clinic's information governance policy (section 105). The privacy notice does not replace it.
+- Keep the French version at least as complete and easy to find as the English one, and have a French speaker review it.
