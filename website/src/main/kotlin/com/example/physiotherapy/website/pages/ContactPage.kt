@@ -51,4 +51,21 @@ fun contactPage(t: Translator) = subPage(
             }
         }
     }
+    section("map band") {
+        h2 { +t("Map", "Carte", "Bản đồ") }
+        iframe {
+            src = mapAddress
+            attributes["title"] = t("Map showing the clinic at ", "Carte montrant la clinique au ", "Bản đồ vị trí phòng khám tại ") + Clinic.STREET
+            attributes["loading"] = "lazy"
+        }
+        p {
+            a(href = "https://www.google.com/maps/dir/?api=1&destination=${Clinic.LATITUDE},${Clinic.LONGITUDE}", classes = "btn") {
+                +t("Get directions", "Obtenir l’itinéraire", "Chỉ đường")
+            }
+        }
+    }
 }
+
+/** OpenStreetMap's own embedded map, with a pin on the clinic. */
+private const val mapAddress = "https://www.openstreetmap.org/export/embed.html" +
+    "?bbox=-73.8755,45.4560,-73.8635,45.4621&layer=mapnik&marker=${Clinic.LATITUDE},${Clinic.LONGITUDE}"

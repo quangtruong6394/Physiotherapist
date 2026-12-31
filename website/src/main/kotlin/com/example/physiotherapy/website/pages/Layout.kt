@@ -72,7 +72,7 @@ fun pageAddress(language: Language, slug: String) = Clinic.SITE + language.folde
 /** Who and where the clinic is, in the form search engines read. Placeholders (email, hours, fees) are left out. */
 private fun businessFacts(t: Translator) = """{"@context":"https://schema.org","@type":"MedicalBusiness","@id":"${Clinic.SITE}#clinic",""" +
     """"name":"${t(Clinic.name)}","alternateName":["${Clinic.name.en}","${Clinic.name.fr}"],"url":"${pageAddress(t.language, "")}","image":"${Clinic.SITE}img/marianne.webp",""" +
-    """"telephone":"${Clinic.PHONE_LINK.removePrefix("tel:")}","address":{"@type":"PostalAddress","streetAddress":"${Clinic.STREET}","addressLocality":"Montréal","addressRegion":"QC","postalCode":"H9J 3S9","addressCountry":"CA"},""" +
+    """"telephone":"${Clinic.PHONE_LINK.removePrefix("tel:")}","address":{"@type":"PostalAddress","streetAddress":"${Clinic.STREET}","addressLocality":"Montréal","addressRegion":"QC","postalCode":"H9J 3S9","addressCountry":"CA"},"geo":{"@type":"GeoCoordinates","latitude":${Clinic.LATITUDE},"longitude":${Clinic.LONGITUDE}},""" +
     """"employee":{"@type":"Person","name":"${Clinic.PHYSIOTHERAPIST}","jobTitle":"${t("Physiotherapist", "Physiothérapeute", "Chuyên viên vật lý trị liệu")}","url":"${pageAddress(t.language, "physiotherapist")}"}}"""
 
 /** [search] describes the page for claude.ai search; [description] is what search engines show. */

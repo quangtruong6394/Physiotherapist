@@ -4,7 +4,11 @@ package com.example.physiotherapy.website
 object Clinic {
     val name = Text("Falcon Physiotherapy", "Physiothérapie Falcon", "Falcon Physiotherapy")
     val city = Text("Montreal", "Montréal", "Montreal")
-    const val STREET = "17291 Antoine Falcon"
+    const val STREET = "17291 Antoine Faucon"
+
+    /** Where the building is, from OpenStreetMap. Change both with the address. */
+    const val LATITUDE = 45.4590389
+    const val LONGITUDE = -73.8694898
     val cityLine = Text("Montreal, Quebec H9J 3S9", "Montréal (Québec) H9J 3S9", "Montreal, Quebec H9J 3S9")
     const val PHONE = "(514) 443-0646"
     const val PHONE_LINK = "tel:+15144430646"

@@ -53,6 +53,7 @@ nav .here>summary{text-decoration:underline;text-decoration-thickness:3px;text-u
 .person{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:32px clamp(28px,6vw,88px);align-items:center}
 .person>div{display:grid;gap:16px}.person dl{margin:0}.person dl div{display:flex;flex-wrap:wrap;gap:4px 20px;justify-content:space-between;padding-block:12px;border-bottom:1px solid var(--line)}.person dt{font-weight:600}.person dd{margin:0}
 .contact{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px clamp(28px,6vw,88px)}.contact>div{display:grid;gap:18px;align-content:start}.contact a{display:inline-flex;min-height:44px;align-items:center;font-weight:600;overflow-wrap:anywhere}
+.map{display:grid;gap:18px;padding-top:0}.map iframe{width:100%;height:clamp(300px,46vw,440px);border:0;border-radius:16px;background:#e8eef2}
 .dial:first-child,.cases:first-child,.faq:first-child{margin-top:0}
 .ask{display:flex;flex-wrap:wrap;gap:18px 32px;align-items:center;justify-content:space-between;color:#fff;background:linear-gradient(#1d3b69,#3f5f92 45%,#f7b98c 90%)}
 .ask::before{content:"";position:absolute;inset:auto 0 0;z-index:-1;background-image:url(img/dusk.svg);background-repeat:no-repeat}.sign{font:600 30px/1.2 Fraunces,Georgia,serif}

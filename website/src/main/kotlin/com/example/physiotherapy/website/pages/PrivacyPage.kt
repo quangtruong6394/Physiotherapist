@@ -71,6 +71,11 @@ fun privacyPage(t: Translator) = Page(t.language, "privacy") {
                     "Notre hébergeur Web peut conserver des journaux techniques des visites.",
                     "Nhà cung cấp dịch vụ lưu trữ web có thể giữ nhật ký kỹ thuật về các lượt truy cập.",
                 ) }
+                p { +t(
+                    "The map on our contact page comes from OpenStreetMap, which receives your IP address when the map loads. The directions link opens Google Maps.",
+                    "La carte de notre page Contact provient d’OpenStreetMap, qui reçoit votre adresse IP lorsque la carte se charge. Le lien vers l’itinéraire ouvre Google Maps.",
+                    "Bản đồ trên trang Liên hệ do OpenStreetMap cung cấp; dịch vụ này nhận địa chỉ IP của bạn khi bản đồ tải. Liên kết chỉ đường sẽ mở Google Maps.",
+                ) }
                 h2 { +t("Who sees your request", "Qui voit votre demande", "Ai xem yêu cầu của bạn") }
                 p {
                     +t(
