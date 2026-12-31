@@ -36,7 +36,7 @@ In this folder:
 - `texts.js`: joint advice, treatment cards and messages, in three languages.
 - `site.js`: the buttons, menu, booking form and calculator. Its `FEES` must match `Clinic.kt`.
 - `img/*.webp`, one for each area and treatment card: CC0 stock photos, cropped to 700 × 800. To change one, save a photo of that size under the same name. The people are models, not patients. Sources:
-  - `neck`: Samuel Dixon, https://stocksnap.io/photo/people-girl-SQY6BZBEIX
+  - `neck`: Christian Mackie, https://stocksnap.io/photo/woman-closeup-ODQFVUKLVX
   - `shoulder`: Matt Moloney, https://stocksnap.io/photo/arm-stretch-UF4ECSF4XS
   - `elbow`: https://www.rawpixel.com/image/6042130/photo-image-public-domain-person-woman
   - `wrist`: Healthy Living, https://stocksnap.io/photo/woman-yoga-VCYTBKC78L
