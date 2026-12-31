@@ -66,6 +66,15 @@ private val menu = listOf(
 
 private val bookAVisit = Text("Book a visit", "Prendre rendez-vous", "Đặt hẹn")
 
+/** The full public address of a page. */
+fun pageAddress(language: Language, slug: String) = Clinic.SITE + language.folder + (if (slug.isEmpty()) "" else "$slug/")
+
+/** Who and where the clinic is, in the form search engines read. Placeholders (email, hours, fees) are left out. */
+private fun businessFacts(t: Translator) = """{"@context":"https://schema.org","@type":"MedicalBusiness","@id":"${Clinic.SITE}#clinic",""" +
+    """"name":"${t(Clinic.name)}","alternateName":["${Clinic.name.en}","${Clinic.name.fr}"],"url":"${pageAddress(t.language, "")}","image":"${Clinic.SITE}img/marianne.webp",""" +
+    """"telephone":"${Clinic.PHONE_LINK.removePrefix("tel:")}","address":{"@type":"PostalAddress","streetAddress":"${Clinic.STREET}","addressLocality":"Montréal","addressRegion":"QC","postalCode":"H9J 3S9","addressCountry":"CA"},""" +
+    """"employee":{"@type":"Person","name":"${Clinic.PHYSIOTHERAPIST}","jobTitle":"${t("Physiotherapist", "Physiothérapeute", "Chuyên viên vật lý trị liệu")}","url":"${pageAddress(t.language, "physiotherapist")}"}}"""
+
 /** [search] describes the page for claude.ai search; [description] is what search engines show. */
 fun HTML.pageHead(t: Translator, slug: String, title: String, description: String, search: String, themeColor: String? = null) = head {
     val root = rootFrom(t.language, slug)
@@ -75,6 +84,12 @@ fun HTML.pageHead(t: Translator, slug: String, title: String, description: Strin
     meta(name = "claude:search", content = search + t("", " In French.", " In Vietnamese."))
     meta(name = "description", content = description)
     themeColor?.let { meta(name = "theme-color", content = it) }
+    meta(name = "keywords", content = Clinic.SEARCH_WORDS)
+    // One address for each page, and the same page in the other languages
+    link(rel = "canonical", href = pageAddress(t.language, slug))
+    for (language in Language.entries) link(rel = "alternate", href = pageAddress(language, slug)) { attributes["hreflang"] = language.code }
+    link(rel = "alternate", href = pageAddress(Language.FRENCH, slug)) { attributes["hreflang"] = "x-default" }
+    if (slug == "" || slug == "physiotherapist") script(type = "application/ld+json") { unsafe { +businessFacts(t) } }
     link(rel = "icon", href = "${root}img/falcon-icon.svg", type = "image/svg+xml")
     link(rel = "stylesheet", href = "${root}styles.css")
 }

@@ -7,12 +7,12 @@ import kotlinx.html.*
 fun physiotherapistPage(t: Translator) = subPage(
     t,
     slug = "physiotherapist",
-    title = t("Physiotherapist", "Physiothérapeute", "Chuyên viên vật lý trị liệu"),
+    title = Clinic.PHYSIOTHERAPIST + t(", Physiotherapist", ", physiothérapeute", ", chuyên viên vật lý trị liệu"),
     heading = t("Your physiotherapist", "Votre physiothérapeute", "Chuyên viên vật lý trị liệu của bạn"),
     description = t(
-        "Meet Marianne, physiotherapist at Falcon Physiotherapy in Montreal.",
-        "Voici Marianne, physiothérapeute chez Physiothérapie Falcon à Montréal.",
-        "Giới thiệu Marianne, chuyên viên vật lý trị liệu tại Falcon Physiotherapy ở Montreal.",
+        "Meet Marianne Truong, physiotherapist at Falcon Physiotherapy in Montreal.",
+        "Voici Marianne Truong, physiothérapeute chez Physiothérapie Falcon à Montréal.",
+        "Giới thiệu Marianne Truong, chuyên viên vật lý trị liệu tại Falcon Physiotherapy ở Montreal.",
     ),
     search = "Physiotherapist page of a sample physiotherapy clinic website in Montreal, Canada. Shows a portrait and areas of focus and languages spoken, with a highlighted blank for the permit number. Also: staff profile, about page.",
 ) {
@@ -32,7 +32,7 @@ fun physiotherapistPage(t: Translator) = subPage(
             }
         }
         div {
-            h2 { +"Marianne" }
+            h2 { +Clinic.PHYSIOTHERAPIST }
             p("lead") { +t("Physiotherapist", "Physiothérapeute", "Chuyên viên vật lý trị liệu") }
             el("dl") {
                 // A line without an answer yet shows a highlighted "To be added"

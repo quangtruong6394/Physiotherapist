@@ -41,6 +41,10 @@ In this folder:
 - `img/marianne.webp`: a cleaned-up, enlarged copy of `mariannePhoto.jpg`, which is only 150 × 150 pixels. To use a better photo, save it as `marianne.webp`, square and at least 600 × 600.
 - `img/`, `fonts/` (Figtree, Fraunces, and Be Vietnam Pro for Vietnamese; SIL Open Font License).
 
+## Being found on Google
+
+Titles, descriptions and the facts about the clinic come from the page files, `Clinic.kt` and `pageHead` in `pages/Layout.kt`. Add the site to [Google Search Console](https://search.google.com/search-console) and submit `sitemap.xml` there. If the address of the site changes, update `SITE` in `Clinic.kt`.
+
 ## Online booking
 
 The clinic will take bookings on a clinic booking platform. Until its link is added, the home page shows a preview form that tells visitors nothing was sent.

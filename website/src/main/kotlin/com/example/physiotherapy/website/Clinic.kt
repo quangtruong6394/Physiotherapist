@@ -10,6 +10,16 @@ object Clinic {
     const val PHONE_LINK = "tel:+15144430646"
     const val EMAIL = "hello@falcon.example"
 
+    const val PHYSIOTHERAPIST = "Marianne Truong"
+
+    /** Where the site is published. Search engines need full addresses; change this if the site gets its own domain. */
+    const val SITE = "https://quangtruong6394.github.io/Physiotherapist/"
+
+    /** Extra search words, common misspellings included. Google ignores this list; some other search engines may read it. */
+    const val SEARCH_WORDS = "Physiotherapy, Physiothérapie, Physiotherapist, Physiothérapeute, Falcon Physiotherapy, Physiothérapie Falcon, " +
+        "Marianne Physiotherapist, Marianne Truong Physiotherapist, Marianne Truong physiothérapeute, " +
+        "Phisiothery, Falcon Physiotheray, Marianne truong Phisiotherapist"
+
     /** The clinic's page on its booking platform, starting with https://. While empty, the site shows the preview form. */
     val bookingUrl = ""
 

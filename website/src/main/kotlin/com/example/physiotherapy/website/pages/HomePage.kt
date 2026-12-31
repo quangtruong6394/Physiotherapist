@@ -10,7 +10,7 @@ fun homePage(t: Translator) = Page(t.language, "") {
     pageHead(
         t,
         slug = "",
-        title = "${t(Clinic.name)} ${t(Clinic.city)}",
+        title = "${t(Clinic.name)} ${t(Clinic.city)} | ${Clinic.PHYSIOTHERAPIST}, ${t("physiotherapist", "physiothérapeute", "vật lý trị liệu")}",
         description = t(
             "Physiotherapy in Montreal for back, neck, knee, shoulder and sports injuries. See how each joint is treated and ask for a visit. No referral needed.",
             "Physiothérapie à Montréal pour le dos, le cou, le genou, l’épaule et les blessures sportives. Voyez comment chaque articulation est traitée et demandez un rendez-vous. Aucune référence requise.",
