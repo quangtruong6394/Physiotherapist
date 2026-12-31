@@ -50,14 +50,14 @@ In this folder:
 - `img/marianne.webp`: a cleaned-up, enlarged copy of `mariannePhoto.jpg`, which is only 150 × 150 pixels. To use a better photo, save it as `marianne.webp`, square and at least 600 × 600.
 - `img/`, `fonts/` (Figtree, Fraunces, and Be Vietnam Pro for Vietnamese; SIL Open Font License).
 
-## Emailing booking requests
+## Online booking
 
-1. Choose a form or booking service that allows health information and suits the clinic's duties under Quebec's Act respecting health and social services information (chapter R-22.1). If it stores information outside Quebec, the clinic must assess the privacy risks first. Formspree's privacy policy bars collecting sensitive personal data, so don't use it here.
-2. Put the form's address in `BOOKING_ENDPOINT` in `site.js`.
-3. Fill in the highlighted blanks in `pages/PrivacyPage.kt`, have it reviewed, and remove the draft note.
-4. Build and upload the site, send one test request and check it arrives.
+The clinic will take bookings on a clinic booking platform. Until its link is added, the home page shows a preview form that tells visitors nothing was sent.
 
-Until then the form tells visitors nothing was sent.
+1. Choose a platform that suits the clinic's duties under Quebec's Act respecting health and social services information (chapter R-22.1). If it stores information outside Quebec, the clinic must assess the privacy risks first.
+2. Put the clinic's booking page address in `bookingUrl` in `Clinic.kt`. A link to that page then replaces the form.
+3. Update `pages/PrivacyPage.kt`, which still describes the form: name the platform and where it stores information. Fill in the highlighted blanks, have it reviewed, and remove the draft note.
+4. Build and upload the site, then make and cancel one test booking.
 
 ## Quebec rules to settle before going live
 

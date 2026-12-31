@@ -10,6 +10,9 @@ object Clinic {
     const val PHONE_LINK = "tel:+15144430646"
     const val EMAIL = "hello@falcon.example"
 
+    /** The clinic's page on its booking platform, starting with https://. While empty, the site shows the preview form. */
+    val bookingUrl = ""
+
     val hours = listOf(
         Text("Monday to Thursday", "Du lundi au jeudi", "Thứ Hai đến thứ Năm") to
             Text("7 am to 8 pm", "7 h à 20 h", "7:00 đến 20:00"),

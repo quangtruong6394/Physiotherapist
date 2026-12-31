@@ -93,7 +93,7 @@ fun homePage(t: Translator) = Page(t.language, "") {
             section("dusk band") {
                 div("book") {
                     id = "book"
-                    form {
+                    if (Clinic.bookingUrl.isNotEmpty()) onlineBooking(t) else form {
                         id = "request"
                         attributes["data-phone"] = Clinic.PHONE
                         h2 { +t("Ask for a visit", "Demander un rendez-vous", "Yêu cầu đặt hẹn") }
@@ -210,5 +210,20 @@ fun homePage(t: Translator) = Page(t.language, "") {
         }
         siteFooter(t, "")
         siteScripts(t, "")
+    }
+}
+
+/** Takes the form's place once the clinic has a booking platform. Visitors enter their details there, not on this site. */
+private fun DIV.onlineBooking(t: Translator) = div("online") {
+    h2 { +t("Book a visit", "Prendre rendez-vous", "Đặt hẹn") }
+    p { +t(
+        "Choose a time on our secure booking page. It opens on our booking provider’s site.",
+        "Choisissez une heure sur notre page de réservation sécurisée. Elle s’ouvre sur le site de notre fournisseur de réservation.",
+        "Chọn giờ hẹn trên trang đặt hẹn bảo mật của chúng tôi. Trang này mở trên trang web của nhà cung cấp dịch vụ đặt hẹn.",
+    ) }
+    a(href = Clinic.bookingUrl, classes = "btn") { +t("See available times", "Voir les disponibilités", "Xem giờ còn trống") }
+    p {
+        +t("Prefer to call? ", "Vous préférez appeler? ", "Bạn muốn gọi điện? ")
+        a(href = Clinic.PHONE_LINK) { +Clinic.PHONE }
     }
 }

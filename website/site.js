@@ -19,12 +19,13 @@
   if ($('areas')) {
   // Hero: the photo, the buttons and the answer all follow one choice
   $('areas').innerHTML = Object.entries(AREAS).map(([k, a]) => `<button type="button" data-area="${k}">${a[0]}</button>`).join('');
-  $('area').innerHTML = Object.entries(AREAS).map(([k, a]) => `<option value="${k}">${a[0]}</option>`).join('') + `<option value="other">${T.otherArea}</option>`;
+  // The form is absent once the clinic uses a booking platform
+  if ($('area')) $('area').innerHTML = Object.entries(AREAS).map(([k, a]) => `<option value="${k}">${a[0]}</option>`).join('') + `<option value="other">${T.otherArea}</option>`;
 
   function choose(k) {
     const [name, text, move, how, mine] = AREAS[k];
     $('aName').textContent = name; $('aText').textContent = text; $('aMove').textContent = move; $('aHow').textContent = how;
-    $('aBook').textContent = T.bookFor(mine || name.toLowerCase()); $('area').value = k;
+    $('aBook').textContent = T.bookFor(mine || name.toLowerCase()); if ($('area')) $('area').value = k;
     document.querySelectorAll('#areas button').forEach(b => b.setAttribute('aria-pressed', b.dataset.area === k));
     $('poster').src = `${ROOT}img/${k}.webp`;
   }
