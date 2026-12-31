@@ -35,7 +35,18 @@ In this folder:
 - `styles.css`: the design.
 - `texts.js`: joint advice, treatment cards and messages, in three languages.
 - `site.js`: the buttons, menu, booking form and calculator. Its `FEES` must match `Clinic.kt`.
-- `figure.js`: the 3D figure. `vendor/three.min.js` is three.js 0.159.0 (MIT).
+- `img/*.webp`, one for each area and treatment card: CC0 stock photos, cropped to 700 × 800. To change one, save a photo of that size under the same name. The people are models, not patients. Sources:
+  - `neck`: Christian Mackie, https://stocksnap.io/photo/woman-closeup-ODQFVUKLVX
+  - `shoulder`: Matt Moloney, https://stocksnap.io/photo/arm-stretch-UF4ECSF4XS
+  - `elbow`: https://www.rawpixel.com/image/6042130/photo-image-public-domain-person-woman
+  - `wrist`: Healthy Living, https://stocksnap.io/photo/woman-yoga-VCYTBKC78L
+  - `back`: https://www.rawpixel.com/image/5947462/free-public-domain-cc0-photo
+  - `hip`: Burst, https://stocksnap.io/photo/woman-yoga-TL7LKEE0HR
+  - `knee`: Matt Moloney, https://stocksnap.io/photo/female-fitness-IF3TUZPQNY
+  - `ankle`: Healthy Living, https://stocksnap.io/photo/tying-shoe-ZAIWKLWEYA
+  - `run`: https://www.rawpixel.com/image/6113573/photo-image-public-domain-plant-person
+  - `reach`: Healthy Living, https://stocksnap.io/photo/woman-yoga-YMOJD51565
+  - `sore`: Healthy Living, https://stocksnap.io/photo/arm-stretch-WMYBCRCSRU
 - `img/marianne.webp`: a cleaned-up, enlarged copy of `mariannePhoto.jpg`, which is only 150 × 150 pixels. To use a better photo, save it as `marianne.webp`, square and at least 600 × 600.
 - `img/`, `fonts/` (Figtree, Fraunces, and Be Vietnam Pro for Vietnamese; SIL Open Font License).
 

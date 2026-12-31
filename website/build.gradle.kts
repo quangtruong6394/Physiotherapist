@@ -21,8 +21,8 @@ val buildSite = tasks.register<Sync>("buildSite") {
     group = "website"
     description = "Builds the complete website, ready to upload, in website/build/site."
     from(generatePages)
-    from("styles.css", "texts.js", "site.js", "figure.js")
-    for (folder in listOf("img", "fonts", "vendor")) {
+    from("styles.css", "texts.js", "site.js")
+    for (folder in listOf("img", "fonts")) {
         from(folder) {
             into(folder)
             // Notes and original photos; the site uses the drawn logo and marianne.webp
