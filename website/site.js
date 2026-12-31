@@ -14,26 +14,43 @@
   const AREAS = T.areas, CASES = T.cases;
 
   const $ = id => document.getElementById(id);
+  let figure = null, chosen = 'shoulder';
 
   // Every page loads this file; each part runs only where its section exists
   if ($('areas')) {
-  // Hero: the photo, the buttons and the answer all follow one choice
+  // Hero: the figure, the buttons and the answer all follow one choice
   $('areas').innerHTML = Object.entries(AREAS).map(([k, a]) => `<button type="button" data-area="${k}">${a[0]}</button>`).join('');
   // The form is absent once the clinic uses a booking platform
   if ($('area')) $('area').innerHTML = Object.entries(AREAS).map(([k, a]) => `<option value="${k}">${a[0]}</option>`).join('') + `<option value="other">${T.otherArea}</option>`;
 
   function choose(k) {
+    chosen = k;
     const [name, text, move, how, mine] = AREAS[k];
     $('aName').textContent = name; $('aText').textContent = text; $('aMove').textContent = move; $('aHow').textContent = how;
-    $('aBook').textContent = T.bookFor(mine || name.toLowerCase()); if ($('area')) $('area').value = k;
+    $('aBook').textContent = T.bookFor(mine || name.toLowerCase()); $('tag').textContent = name; if ($('area')) $('area').value = k;
     document.querySelectorAll('#areas button').forEach(b => b.setAttribute('aria-pressed', b.dataset.area === k));
-    $('poster').src = `${ROOT}img/${k}.webp`;
+    if (figure) figure.select(k); else $('poster').src = `${ROOT}img/${k}.webp`;
   }
   $('areas').addEventListener('click', e => { const b = e.target.closest('button'); if (b) choose(b.dataset.area); });
   choose('shoulder');
+  // The 3D files load after this one, so the buttons work without waiting for them
+  document.addEventListener('DOMContentLoaded', async () => {
+    try {
+      const stage = document.querySelector('.stage');
+      figure = await Figure.mount($('figure'), {
+        onPick: choose,
+        onFrame(x, y) {
+          const w = $('tag').offsetWidth, left = Math.min(x + 22, stage.clientWidth - w);
+          $('tag').style.transform = `translate(${Math.max(0, left)}px,${y - 16}px)`;
+        }
+      });
+      stage.classList.add('live'); figure.select(chosen); $('tag').hidden = false;
+    } catch (err) { figure = null; } // No 3D, or she did not load: the still pictures take over
+  });
+
   }
 
-  if ($('cases')) $('cases').innerHTML = CASES.map(([img, h, p]) => `<article><span class="pic"><img src="${ROOT}img/${img}.webp" width="700" height="800" loading="lazy" alt=""></span><h3>${h}</h3><p>${p}</p></article>`).join('');
+  if ($('cases')) $('cases').innerHTML = CASES.map(([img, h, p]) => `<article><span class="pic"><img src="${ROOT}img/${img}.webp" width="560" height="640" loading="lazy" alt=""></span><h3>${h}</h3><p>${p}</p></article>`).join('');
 
   // Menu: a choice, a click elsewhere or Escape closes the open list
   const closeMenu = () => { const d = document.querySelector('#menu [open]'); if (d) d.open = false; return d; };

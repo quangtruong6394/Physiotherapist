@@ -16,7 +16,7 @@ fun homePage(t: Translator) = Page(t.language, "") {
             "Physiothérapie à Montréal pour le dos, le cou, le genou, l’épaule et les blessures sportives. Voyez comment chaque articulation est traitée et demandez un rendez-vous. Aucune référence requise.",
             "Vật lý trị liệu ở Montreal cho lưng, cổ, đầu gối, vai và chấn thương thể thao. Xem cách điều trị từng khớp và gửi yêu cầu đặt hẹn. Không cần giấy giới thiệu.",
         ),
-        search = "Home page of a sample physiotherapy clinic website in Montreal, Canada. Visitors pick a sore area to see a photo and how that area is treated, then fill in a booking request. Illustrated Rockies and canola fields that turn from day to dusk. Also: physio clinic landing page.",
+        search = "Home page of a sample physiotherapy clinic website in Montreal, Canada. Visitors tap a joint on an animated 3D sporty woman to see the movement and how that area is treated, then fill in a booking request. Illustrated Rockies and canola fields that turn from day to dusk. Also: physio clinic landing page.",
         themeColor = "#a9d8f7",
     )
     body {
@@ -37,9 +37,9 @@ fun homePage(t: Translator) = Page(t.language, "") {
                     h1 { +t("Show us where it hurts", "Montrez-nous où ça fait mal", "Bạn đau ở đâu?") }
                     p("lead") {
                         +t(
-                            "We are a physiotherapy clinic in Montreal. Pick the sore area to see how we would treat it.",
-                            "Nous sommes une clinique de physiothérapie à Montréal. Choisissez la région douloureuse pour voir comment nous la traiterions.",
-                            "Chúng tôi là phòng khám vật lý trị liệu ở Montreal. Chọn vùng bị đau để xem chúng tôi điều trị như thế nào.",
+                            "We are a physiotherapy clinic in Montreal. Tap a joint on the figure, or pick one here, to see the movement and how we would treat it.",
+                            "Nous sommes une clinique de physiothérapie à Montréal. Touchez une articulation du personnage, ou choisissez-en une ici, pour voir le mouvement et comment nous la traiterions.",
+                            "Chúng tôi là phòng khám vật lý trị liệu ở Montreal. Chạm vào một khớp trên nhân vật, hoặc chọn ở đây, để xem động tác và cách chúng tôi điều trị.",
                         )
                     }
                     div("areas") {
@@ -85,9 +85,23 @@ fun homePage(t: Translator) = Page(t.language, "") {
                 div("stage") {
                     img(src = "${root}img/shoulder.webp", alt = "") {
                         id = "poster"
-                        attributes["width"] = "700"
-                        attributes["height"] = "800"
+                        attributes["width"] = "560"
+                        attributes["height"] = "640"
                     }
+                    canvas {
+                        id = "figure"
+                        attributes["role"] = "img"
+                        attributes["aria-label"] = t(
+                            "Animated sporty woman showing the movement for the chosen area",
+                            "Femme sportive animée montrant le mouvement pour la région choisie",
+                            "Nhân vật nữ thể thao 3D minh họa động tác cho vùng đã chọn",
+                        )
+                    }
+                    span("tag") {
+                        id = "tag"
+                        attributes["hidden"] = ""
+                    }
+                    p("hint") { +t("Drag to turn the figure", "Glissez pour tourner le personnage", "Kéo để xoay nhân vật") }
                 }
             }
             section("dusk band") {
@@ -209,7 +223,8 @@ fun homePage(t: Translator) = Page(t.language, "") {
             }
         }
         siteFooter(t, "")
-        siteScripts(t, "")
+        // The 3D files come last, so the buttons work before the figure has loaded
+        siteScripts(t, "", "vendor/three.min.js", "figure.js")
     }
 }
 

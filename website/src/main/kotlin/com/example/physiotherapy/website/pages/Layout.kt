@@ -155,8 +155,8 @@ fun BODY.siteFooter(t: Translator, current: String) = footer("band") {
 }
 
 /** The page's scripts. The words come first because site.js uses them. */
-fun BODY.siteScripts(t: Translator, slug: String) {
-    for (file in listOf("texts.js", "site.js")) script(src = rootFrom(t.language, slug) + file) {}
+fun BODY.siteScripts(t: Translator, slug: String, vararg more: String) {
+    for (file in listOf("texts.js", "site.js", *more)) script(src = rootFrom(t.language, slug) + file) {}
 }
 
 /** The page title over mountains, with the same falcons as the homepage. */
