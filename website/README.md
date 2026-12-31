@@ -44,7 +44,7 @@ In this folder:
   - `hip`: Burst, https://stocksnap.io/photo/woman-yoga-TL7LKEE0HR
   - `knee`: Matt Moloney, https://stocksnap.io/photo/female-fitness-IF3TUZPQNY
   - `ankle`: Healthy Living, https://stocksnap.io/photo/tying-shoe-ZAIWKLWEYA
-  - `run`: https://www.rawpixel.com/image/6113573/photo-image-public-domain-plant-person
+  - `run`: Burst, https://stocksnap.io/photo/woman-running-J5OPJDPN2R
   - `reach`: Healthy Living, https://stocksnap.io/photo/woman-yoga-YMOJD51565
   - `sore`: Healthy Living, https://stocksnap.io/photo/arm-stretch-WMYBCRCSRU
 - `img/marianne.webp`: a cleaned-up, enlarged copy of `mariannePhoto.jpg`, which is only 150 × 150 pixels. To use a better photo, save it as `marianne.webp`, square and at least 600 × 600.
