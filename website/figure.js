@@ -4,15 +4,16 @@ const Figure = (() => {
   // Rotations in radians. Pairs are [x, y, z] per joint; L/R apply to one side, a bare name to both.
   // z on shoulders and hips means "away from the body" on either side.
   const REST = { shoulder: [0, 0, .16], elbow: [-.22, 0, 0], hip: [0, 0, .07] };
+  // tempo: seconds to lift, hold, lower and rest. counter: her left hand rests on a counter.
   const POSES = {
-    neck:     { yaw: .15, swing: true, neck: [0, .95, 0], shoulder: [0, 0, .16], elbow: [-.22, 0, 0] },
+    neck:     { yaw: .15, swing: true, pause: true, neck: [0, .95, 0], shoulder: [0, 0, .16], elbow: [-.22, 0, 0] },
     shoulder: { yaw: .35, shoulder: [-.25, 0, 2.3], elbow: [-.12, 0, 0] },
-    elbow:    { yaw: .75, palm: -1.1, elbow: [-2.15, 0, 0], shoulder: [-.12, 0, .16] },
+    elbow:    { yaw: .75, tempo: [1.2, .5, 3, .6], palm: -1.1, elbow: [-2.15, 0, 0], shoulder: [-.12, 0, .16] },
     wrist:    { yaw: .95, palm: 1.45, swing: true, wrist: [.95, 0, 0], shoulder: [-1.35, 0, .1], elbow: [-.1, 0, 0], hold: ['shoulder', 'elbow'] },
     back:     { yaw: 1.15, pelvis: [1.0, 0, 0], hip: [-1.28, 0, .07], knee: [.42, 0, 0], ankle: [-.14, 0, 0], shoulder: [-1.0, 0, .1], neck: [-.25, 0, 0], elbow: [-.1, 0, 0] },
-    hip:      { yaw: .1, hipR: [0, 0, .8], hipL: [0, 0, .03], pelvis: [0, 0, .06], shoulder: [0, 0, .6], elbow: [-.3, 0, 0] },
+    hip:      { yaw: .1, tempo: [1.4, .6, 1.8, .6], counter: true, hipR: [0, 0, .5], hipL: [0, 0, .03], pelvis: [0, 0, .02], shoulder: [0, 0, .22], elbow: [-.25, 0, 0] },
     knee:     { yaw: 1.0, palm: 1.3, pelvis: [.6, 0, 0], hip: [-1.75, 0, .14], knee: [1.75, 0, 0], ankle: [-.6, 0, 0], shoulder: [-2.0, 0, .08], neck: [-.35, 0, 0], elbow: [-.1, 0, 0] },
-    ankle:    { yaw: 1.0, ankle: [.62, 0, 0], shoulder: [-.2, 0, .42], elbow: [-.3, 0, 0] },
+    ankle:    { yaw: 1.0, tempo: [1.2, .6, 3, .6], counter: true, ankle: [.62, 0, 0], shoulder: [-.2, 0, .42], elbow: [-.3, 0, 0] },
     run:      { yaw: 1.15, toe: -.04, pelvis: [.18, 0, 0], hipR: [-1.45, 0, .03], kneeR: [1.6, 0, 0], ankleR: [-.1, 0, 0], hipL: [.32, 0, .03], kneeL: [.18, 0, 0], ankleL: [.1, 0, 0],
                 shoulderL: [-.95, 0, .1], elbowL: [-1.6, 0, 0], shoulderR: [.75, 0, .12], elbowR: [-1.5, 0, 0] },
     sore:     { yaw: .45, shoulderR: [-1.7, 0, .75], elbowR: [-2.45, 0, 0], shoulderL: [0, 0, .16], neck: [.12, .1, -.26], elbowL: [-.3, 0, 0] },
@@ -107,6 +108,11 @@ const Figure = (() => {
     // A round exercise platform, and the soft shadow it throws on the ground
     const disc = (r, h, y, color) => { const o = solid(new THREE.Mesh(new THREE.CylinderGeometry(r, r, h, 64), new THREE.MeshStandardMaterial({ color, roughness: .5 }))); o.position.y = y; o.castShadow = false; turn.add(o); };
     disc(.41, .05, -.027, 0xf8f6f1); disc(.425, .035, -.07, 0xe23a1e);
+    // The counter she holds for balance. It fades in beside her for the movements that need it.
+    const counter = new THREE.Group(), TOP = 1.02, GRIP = new THREE.Vector3(.31, TOP + .03, .1); counter.visible = false; turn.add(counter);
+    const counterLook = [[.42, .04, .52, .45, TOP - .02, 0xd9b48a], [.17, TOP + .05, .46, .555, (TOP - .04 - .09) / 2, 0xf8f6f1]].map(([w, h, d, x, y, color]) => {
+      const m = new THREE.MeshStandardMaterial({ color, roughness: .55, transparent: true }), o = solid(new THREE.Mesh(new THREE.BoxGeometry(w, h, d), m)); o.position.set(x, y, 0); counter.add(o); return m;
+    });
     const ground = new THREE.Mesh(new THREE.PlaneGeometry(6, 6), new THREE.ShadowMaterial({ opacity: .3 }));
     ground.rotation.x = -Math.PI / 2; ground.position.y = -.1; ground.receiveShadow = true; ground.visible = !opts.still; scene.add(ground);
 
@@ -125,7 +131,23 @@ const Figure = (() => {
     const moving = names.filter(n => !/clav|head|lid|smile|tip/.test(n)), cur = {}, turnY = a => new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), a);
     moving.forEach(n => cur[n] = [0, 0, 0]);
     const lookup = (p, n) => p[n] || p[plainName(n)];
-    let area = 'shoulder', yaw = .35, drag = 0, start = 0, palm = .3;
+    let area = 'shoulder', yaw = .35, drag = 0, start = 0, palm = .3, grip = 0;
+
+    // Bends the left arm so the hand stays flat on the counter, however the body moves
+    const UPPER = rest.elbowL.length(), FORE = rest.wristL.length(), quat = () => new THREE.Quaternion();
+    const inTurn = o => quat().copy(turn.getWorldQuaternion(quat())).invert().multiply(o.getWorldQuaternion(quat()));
+    function hold(w) {
+      turn.updateMatrixWorld(true);
+      const from = turn.worldToLocal(J.shoulderL.getWorldPosition(new THREE.Vector3())), to = GRIP.clone().sub(from);
+      const d = Math.min(to.length(), UPPER + FORE - .002), dir = to.normalize(), a = (UPPER * UPPER - FORE * FORE + d * d) / 2 / d;
+      const back = new THREE.Vector3(.5, -.1, -1); back.addScaledVector(dir, -back.dot(dir)).normalize();
+      const elbow = dir.clone().multiplyScalar(a).addScaledVector(back, Math.sqrt(Math.max(0, UPPER * UPPER - a * a))), fore = dir.clone().multiplyScalar(d).sub(elbow);
+      const y = elbow.clone().normalize().negate(), bend = elbow.angleTo(fore), z = fore.clone().addScaledVector(y, -fore.dot(y)).normalize(), x = y.clone().cross(z);
+      const upper = quat().setFromRotationMatrix(new THREE.Matrix4().makeBasis(x, y, z)), lower = quat().setFromEuler(new THREE.Euler(-bend, -.7, 0));
+      const flat = quat().setFromRotationMatrix(new THREE.Matrix4().makeBasis(new THREE.Vector3(0, 1, 0), new THREE.Vector3(0, 0, -1), new THREE.Vector3(-1, 0, 0)));
+      const wrist = upper.clone().multiply(lower).invert().multiply(flat);
+      J.shoulderL.quaternion.slerp(inTurn(J.clavL).invert().multiply(upper), w); J.elbowL.quaternion.slerp(lower, w); J.wristL.quaternion.slerp(wrist, w);
+    }
 
     function apply(name, amount, k) {
       const p = POSES[name];
@@ -146,12 +168,15 @@ const Figure = (() => {
         const lean = cur.pelvis[0] + cur['hip' + s][0] + cur['knee' + s][0] + cur['ankle' + s][0];
         J['tip' + s].rotation.x = -Math.max(0, Math.min(.75, lean));
       }
-      for (const n in half) half[n].h.quaternion.slerpQuaternions(half[n].from, J[n].quaternion, .5);
       // Keep the lowest foot on the base and the left toe where it stands
       pelvis.position.set(0, rest.pelvis.y, 0); turn.updateMatrixWorld(true);
       const spot = n => turn.worldToLocal(J[n].getWorldPosition(v.clone()));
       const toe = spot('toeL');
       pelvis.position.set(.13 - toe.x, rest.pelvis.y - Math.min(toe.y, spot('toeR').y, spot('heelL').y, spot('heelR').y), (p.toe ?? .08) - toe.z);
+      grip += ((p.counter ? 1 : 0) - grip) * k;
+      counter.visible = grip > .02; counterLook.forEach(m => { m.opacity = Math.min(1, grip * 1.1); m.transparent = m.opacity < 1; });
+      if (counter.visible) hold(grip);
+      for (const n in half) half[n].h.quaternion.slerpQuaternions(half[n].from, J[n].quaternion, .5);
       turn.rotation.y = yaw + drag;
     }
     function size() {
@@ -182,12 +207,22 @@ const Figure = (() => {
     size();
     if (opts.still) return api;
 
+    // How far into the movement she is after s seconds: 0 at rest, 1 at the end (-1 on the other side)
+    function motion(p, s) {
+      // Turning far past the end and cutting it off there gives the pause on each side
+      if (p.swing) return p.pause ? Math.max(-1, Math.min(1, 1.6 * Math.sin(s * .95))) : Math.sin(s * 1.5);
+      if (!p.tempo) return Math.min(1, Math.max(0, .5 - .72 * Math.cos(s * 1.7)));
+      const [lift, stay, lower, wait] = p.tempo, ease = t => t * t * (3 - 2 * t); s %= lift + stay + lower + wait;
+      if (s < lift) return ease(s / lift);
+      if (s < lift + stay) return 1;
+      return s < lift + stay + lower ? 1 - ease((s - lift - stay) / lower) : 0;
+    }
     let on = true, last = 0;
     function tick(now) {
       if (!on) return;
       const dt = Math.min(Math.max(0, now - last) / 1000, .05); last = now;
       const s = (now - start) / 1000, p = POSES[area];
-      const amount = p.swing ? Math.sin(s * 1.5) : Math.min(1, Math.max(0, .5 - .72 * Math.cos(s * 1.7)));
+      const amount = motion(p, s);
       yaw += (p.yaw - yaw) * (1 - Math.exp(-dt * 4));
       apply(area, amount, 1 - Math.exp(-dt * 7)); draw(); requestAnimationFrame(tick);
     }
